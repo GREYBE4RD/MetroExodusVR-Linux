@@ -4,7 +4,7 @@ A community-maintained **Linux installation and compatibility guide** for [Metro
 
 This repository is a documentation fork, **not a native Linux port or a source-code fork of the mod**. MetroExodusVR runs as Windows software through Proton. The mod's source code is not included here.
 
-**Download the mod from the [original project's releases](https://github.com/RippeR37/MetroExodusVR/releases).** Please report mod bugs to the [upstream issue tracker](https://github.com/RippeR37/MetroExodusVR/issues) or [upstream Discord](https://discord.gg/zxtcdbTjDF).
+**Download the mod from the [original project's releases](https://github.com/RippeR37/MetroExodusVR/releases).**
 
 <p align="center">
   <img src="https://github.com/RippeR37/MetroExodusVR/blob/master/resources/header.png?raw=true" alt="Metro Exodus VR header"/>
