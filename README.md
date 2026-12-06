@@ -1,173 +1,126 @@
-## Metro Exodus VR
+# MetroExodusVR-Linux
+
+A community-maintained **Linux installation and compatibility guide** for [MetroExodusVR](https://github.com/RippeR37/MetroExodusVR), the Metro Exodus VR mod by **RippeR37**.
+
+This repository is a documentation fork, **not a native Linux port or a source-code fork of the mod**. MetroExodusVR runs as Windows software through Proton. The mod's source code is not included here.
+
+**Download the mod from the [original project's releases](https://github.com/RippeR37/MetroExodusVR/releases).** Please report mod bugs to the [upstream issue tracker](https://github.com/RippeR37/MetroExodusVR/issues) or [upstream Discord](https://discord.gg/zxtcdbTjDF).
 
 <p align="center">
   <img src="https://github.com/RippeR37/MetroExodusVR/blob/master/resources/header.png?raw=true" alt="Metro Exodus VR header"/>
 </p>
 
-<p align="center">
-  <a href="https://buymeacoffee.com/RippeR37"><img src="https://img.shields.io/badge/Buy_Me_A_Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black" alt="Buy Me A Coffee" /></a>
-  <a href="https://ko-fi.com/RippeR37"><img src="https://img.shields.io/badge/Ko--fi-F16061?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Ko-fi" /></a>
-</p>
+## Status and tested configuration
 
-A VR mod for **Metro Exodus**, bringing the game to Virtual Reality with
-motion-controlled interactions, VR-specific mechanics, and a range of features
-designed to make the experience feel natural and immersive.
+The manual process below was tested successfully with **MetroExodusVR v0.9.3**, **GE-Proton 11-14** and **Stereo** rendering. It is not a guarantee for other systems or later releases.
 
-The project aims to provide a complete VR experience while preserving the
-atmosphere, gameplay, and visual quality of the original game.
+| Component | Tested setup |
+| --- | --- |
+| Operating system | Arch Linux, Sway / Wayland |
+| CPU | AMD Ryzen 7 5800XT |
+| GPU | AMD Radeon RX 9070 XT (Mesa RADV) |
+| Headset | Steam Frame, via SteamVR |
+| OpenXR runtime | SteamVR through Wine OpenXR |
+| Game | Metro Exodus **Standard Edition**, Steam AppID `412020` |
+| VR mod | MetroExodusVR `0.9.3` |
+| Proton | `GE-Proton11-14` |
+| Rendering mode | **Stereo** (working) |
 
-## Features
+**Known issue:** On the tested system, **Performance (AER+)** produced right-eye jitter in the 3D world during head movement, although the VR interface remained stable. Switching to **Stereo** worked correctly in the final setup. The precise cause of the AER+ issue is not known.
 
-- Full 6DoF support.
-  - Room scale, standing or seated.
-- Stereo and optimized AER/AFW rendering.
-- Support for DLAA/DLSS up to 4.5 and FSR2.
-- Motion-controlled gameplay and interactions.
-  - Also supports playing with keyboard + mouse or non-VR controllers.
-- Manual weapons handling and reloading with custom animations and poses.
-- Support for left-handed players.
-- Many performance optimizations, comfort settings and user experience features.
-  - Foveated Upscaling and Foveated Rendering to name the few.
-- (Experimental) bHaptics support.
-- Auto-update mechanism.
+## Requirements
 
-> [!NOTE]
-> Currently the beta supports only the main campaign. The DLCs will be available
-> in VR at later version.
+- A legitimate **Metro Exodus Standard Edition** installation on Steam. **Enhanced Edition is not supported by the upstream mod.**
+- Steam for Linux with Proton enabled for the game.
+- SteamVR running with its OpenXR runtime selected.
+- A working VR headset connected to SteamVR.
+- A Proton installation. **GE-Proton11-14** is the version confirmed in this guide.
+- The Windows MetroExodusVR release from the upstream project.
 
-## Requirements and compatibility
+The instructions below assume a Steam installation. Other stores have not been tested with this Linux method.
 
-**Currently only Standard Edition of Metro Exodus is supported.** Later support
-for Enhanced Edition has not been decided yet.
+## Manual installation
 
-| Store | Supported Versions        |
-| ----- | ------------------------- |
-| Steam | `1.0.0.7` (latest)        |
-| Epic  | Work in progress (latest) |
-| GOG   | Work in progress (latest) |
+1. In Steam, install the **Windows / Standard Edition** of Metro Exodus (AppID `412020`). In **Properties → Compatibility**, force the use of a Proton compatibility tool.
+2. Launch the **unmodified game once**, then exit, so Steam creates its compatibility prefix.
+3. Install **GE-Proton11-14** if it is not already available in Steam. The tested copy was installed under `~/.steam/root/compatibilitytools.d/GE-Proton11-14/`.
+4. Download MetroExodusVR from [RippeR37's releases](https://github.com/RippeR37/MetroExodusVR/releases). Extract the archive somewhere under your home directory. Our tested directory was `~/Downloads/MetroExodusVR/`.
+5. Start SteamVR and check that **SteamVR is the active OpenXR runtime**.
+6. Create the game-location configuration described below. This was required because the launcher did not automatically locate the game inside Proton.
+7. Launch the mod with the command below, using **the same compatibility prefix as Metro Exodus**.
+8. In the game, open **Options → VR → Graphics** and select **Stereo** rendering.
 
-> [!IMPORTANT]
-> Only legitimate copies of Metro Exodus are supported by this project.
+### Game detection workaround: `config.yaml`
 
-## Installation
+Create `config.yaml` in the extracted `MetroExodusVR` directory. The following example contains the **actual path used in our successful test**:
 
-1. Download the latest release from the [Releases](https://github.com/RippeR37/MetroExodusVR/releases) page.
-2. Extract the downloaded archive.
+```yaml
+game:
+  exe: 'Z:\mnt\linflux\SteamLibrary\steamapps\common\Metro Exodus\MetroExodus.exe'
+  args:
+    - "-force_rapi"
+    - "2"
+  envs:
+    SteamAppId: "412020"
+```
 
-## Launching the game in VR
+**Change the `exe` path** to your own installation. Proton/Wine exposes Linux files through `Z:\`, so, for example, `/home/user/Games/Metro Exodus/MetroExodus.exe` becomes `Z:\home\user\Games\Metro Exodus\MetroExodus.exe`.
 
-1. Ensure your store's launcher (if any) is running (Steam/Epic)
-2. Ensure your VR runtime is running (SteamVR/VDXR/...)
-3. Start `MetroExodusVR.exe`
+This workaround was supplied by the mod's developer during troubleshooting; it is not a general requirement for every Proton setup.
 
-> [!CAUTION]
-> After starting the game please ensure it is focused, otherwise you might have
-> performance or functionality issues like not being able to click anything with
-> controller's pointer.
+### Launch command
 
-## Updates
+This is the **tested command** from our Arch Linux installation. Change the Steam library, mod directory, Proton location and username-specific Wine configuration path to match your system.
 
-The mod supports self-updating by downloading newer releases from this
-repository, if any exists. At first startup you can configure it to:
+```bash
+cd "$HOME/Downloads/MetroExodusVR" && STEAM_COMPAT_DATA_PATH="/mnt/linflux/SteamLibrary/steamapps/compatdata/412020" STEAM_COMPAT_CLIENT_INSTALL_PATH="$HOME/.local/share/Steam" SteamAppId=412020 SteamGameId=412020 "$HOME/.steam/root/compatibilitytools.d/GE-Proton11-14/proton" run ./versions/0.9.3/MetroExodusVR-launcher.exe --config 'Z:\home\gb\Downloads\MetroExodusVR\config.yaml' --console
+```
 
-- Update the mod for you automatically.
-  - You will still receive notifications after each update.
-- Ask you each time a new version is found.
-- Disable automatic updates.
+Important details:
 
-You can change this at any later point by e.g. removing `updater.json` config
-file which will trigger this dialog again.
+- `STEAM_COMPAT_DATA_PATH` must point to **Metro Exodus's existing Steam compatdata folder**. Do not use a new, unrelated prefix.
+- `STEAM_COMPAT_CLIENT_INSTALL_PATH` points to the Steam client installation.
+- `SteamAppId` and `SteamGameId` identify Metro Exodus as `412020`.
+- `./versions/0.9.3/MetroExodusVR-launcher.exe` is the launcher path from the tested release. Check the extracted version directory if using a different release.
+- `--config` takes a **Wine-style path** to the YAML file, and `--console` displays launcher output.
+- Keep Steam and SteamVR running while launching.
 
-## Controls
+You can find Steam library locations in **Steam → Settings → Storage**. Linux Steam installations and Proton directories vary; do not assume the sample paths apply to your system.
 
-The mod uses VR-specific controls designed around motion controllers.
+## Troubleshooting
 
-| Action      | Default binding              |
-| ----------- | ---------------------------- |
-| Move        | Left stick                   |
-| Turn        | Right stick (left/right)     |
-| Interact    | Grip (or left A/X)           |
-| Fire weapon | Right trigger                |
-| Reload      | Manual (trigger) or left B/Y |
-| Crouch      | Right stick (down)           |
-| Sprint      | Left stick up and up again   |
-| Pause Menu  | Menu / right thumbstick      |
-| Recenter    | Hold menu Pause Menu button  |
+| Symptom | Tested finding or next check |
+| --- | --- |
+| Launcher cannot find Metro Exodus | Supply the full executable path with `config.yaml` as shown above. |
+| DirectX error or failure during startup | Earlier GE-Proton builds failed in our testing. **GE-Proton11-14** launched successfully. This does not identify the underlying DirectX cause. |
+| Right-eye 3D-world jitter in AER+ during head movement | Try **Stereo** under **Options → VR → Graphics**. Stereo worked in our final test. |
+| Heavy distortion or swimming in Stereo | Seen during earlier testing, but **not reproduced in the final v0.9.3 / GE-Proton11-14 Stereo configuration**. The precise reason is unknown. |
+| Game launches on the monitor but not in the headset | Confirm SteamVR is running, SteamVR is the active OpenXR runtime, and the game and mod use the intended Proton prefix. |
+| Game or config file not found | Verify Linux paths and their `Z:\` Wine equivalents. |
 
-You can rebind your controls in game's `Options`, `Controls`, `Controller` and
-`Configure Custom Layout`.
+Do not assume all right-eye issues are caused by DXVK: we tested a GE-Proton DXVK build containing a previously reported synchronization fix, and AER+ jitter remained. SteamVR frame submission, mod rendering and eye-specific history have not been isolated as the cause.
 
-Furthermore the mod puts your equipment on your body and requires some VR
-interactions e.g. to put on/off gas mask, change its filter, apply medkit, etc.
+## Updates and version compatibility
 
-You will find more precise instructions with precise instructions and buttons
-matching your current bindings in `VR HINTS` tab in Pause Menu.
+The original mod includes an updater. This guide documents a **specific verified combination**, not every future mod or Proton release. After an update, check the installed `versions/` subdirectory and adjust the launch command if necessary.
 
-## Configuration
+If a new version causes a regression, record the MetroExodusVR, Proton, SteamVR and Mesa versions and compare with the working setup above.
 
-All configuration is available in `VR` tab inside `Options` menu which is
-accessible both Main Menu and Pause Menu.
+## Alternative community Linux installer
 
-Configuration options are grouped into these tabs:
+[matul/metro-exodus-vr-linux on GitLab](https://gitlab.com/matul/metro-exodus-vr-linux) offers a different installation workflow.
 
-- Game
-- Graphics
-- Movement
-- Body
-- Hands
-- Weapons
-- Scopes
-- Interface
-- Comfort
+**We did not use or test that installer** to achieve the working setup documented here. Review its instructions separately before using it.
 
-The mod shares save games with the flat version of the game and stores your
-preferences in a separate file (`user_vr.cfg`) **which is synchronized with
-Steam**.
+## Upstream features and controls
 
-Configuration file location: `%USERPROFILE%\Saved Games\Metro Exodus\`.
+For the mod's features, VR controller bindings, settings, supported game versions and gameplay instructions, see the [original MetroExodusVR README](https://github.com/RippeR37/MetroExodusVR#readme). The original mod currently supports the main campaign; check upstream for changes to DLC support.
 
-## Performance
+## Credits and support
 
-A lot of effort was spent to ensure widest range of players can play this game
-in VR smoothly. If you're having trouble maintaining smooth playback consider:
+- **MetroExodusVR and its VR functionality:** [RippeR37](https://github.com/RippeR37/MetroExodusVR).
+- **Linux testing and documentation:** this community-maintained fork.
+- **Upstream bug reports and discussion:** [GitHub issues](https://github.com/RippeR37/MetroExodusVR/issues) and [MetroExodusVR Discord](https://discord.gg/zxtcdbTjDF).
+- **Support the original developer:** [Buy Me a Coffee](https://buymeacoffee.com/RippeR37) or [Ko-fi](https://ko-fi.com/RippeR37).
 
-* [VR] enabling DLSS or FSR
-* [VR] enabling Foveated Upscaling
-* [game] reducing quality preset
-* [game] disabling tesselation
-* [VR] enabling Foveated Rendering
-* [VR] enabling `Performance (AER+)` mode
-* [VR] reducing rendering resolution for the game in your VR runtime
-
-## Help needed / bug reporting
-
-For bug reporting please either:
-
-* create an Issue in this repository
-* report a bug in [**mod's Discord server**](https://discord.gg/zxtcdbTjDF)
-
-If you need help or would like to provide feedback about the mod, check out:
-
-* [**mod's Discord server**](https://discord.gg/zxtcdbTjDF)
-  * be sure to check out [#how-to-play channel](https://discord.com/channels/1562224649474023444/1562995572745437334)
-* [**mod's thread**](https://discord.com/channels/747967102895390741/1555645599767068672) in [Flat2VR Discord server](https://discord.gg/hEgHvT3PQp)
-
-## Uninstallation
-
-To uninstall simply remove the files you extracted during the installation.
-
-## Support
-
-If you like my work you can support this and my other/future projects here:
-
-<a href="https://buymeacoffee.com/RippeR37"><img src="https://img.shields.io/badge/Buy_Me_A_Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black" alt="Buy Me A Coffee" /></a>
-
-<a href="https://ko-fi.com/RippeR37"><img src="https://img.shields.io/badge/Ko--fi-F16061?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Ko-fi" /></a>
-
-## Disclaimer
-
-This project is a community-made modification and is not affiliated with,
-endorsed by, or supported by 4A Games or Deep Silver.
-
-Metro Exodus and all related assets, trademarks, and intellectual property
-belong to their respective owners.
+This is an unofficial community guide. It is not affiliated with or endorsed by RippeR37, 4A Games or Deep Silver. Metro Exodus and related assets and trademarks belong to their respective owners.
