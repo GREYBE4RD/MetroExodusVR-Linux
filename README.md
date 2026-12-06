@@ -43,8 +43,8 @@ The instructions below assume a Steam installation. Other stores have not been t
 
 1. In Steam, install the **Windows / Standard Edition** of Metro Exodus (AppID `412020`). In **Properties → Compatibility**, force the use of a Proton compatibility tool.
 2. Launch the **unmodified game once**, then exit, so Steam creates its compatibility prefix.
-3. Install **GE-Proton11-14** if it is not already available in Steam. The tested copy was installed under `~/.steam/root/compatibilitytools.d/GE-Proton11-14/`.
-4. Download MetroExodusVR from [RippeR37's releases](https://github.com/RippeR37/MetroExodusVR/releases). Extract the archive somewhere under your home directory. Our tested directory was `~/Downloads/MetroExodusVR/`.
+3. Install **GE-Proton11-14** if it is not already available in Steam. For example, it may be installed under `/path/to/compatibilitytools.d/GE-Proton11-14/`.
+4. Download MetroExodusVR from [RippeR37's releases](https://github.com/RippeR37/MetroExodusVR/releases). Extract the archive somewhere under your home directory. For example, use `/path/to/MetroExodusVR/`.
 5. Start SteamVR and check that **SteamVR is the active OpenXR runtime**.
 6. Create the game-location configuration described below. This was required because the launcher did not automatically locate the game inside Proton.
 7. Launch the mod with the command below, using **the same compatibility prefix as Metro Exodus**.
@@ -52,11 +52,11 @@ The instructions below assume a Steam installation. Other stores have not been t
 
 ### Game detection workaround: `config.yaml`
 
-Create `config.yaml` in the extracted `MetroExodusVR` directory. The following example contains the **actual path used in our successful test**:
+Create `config.yaml` in the extracted `MetroExodusVR` directory. The following example uses a **placeholder path**. Replace it with the location of your game:
 
 ```yaml
 game:
-  exe: 'Z:\mnt\linflux\SteamLibrary\steamapps\common\Metro Exodus\MetroExodus.exe'
+  exe: 'Z:\path\to\SteamLibrary\steamapps\common\Metro Exodus\MetroExodus.exe'
   args:
     - "-force_rapi"
     - "2"
@@ -64,16 +64,16 @@ game:
     SteamAppId: "412020"
 ```
 
-**Change the `exe` path** to your own installation. Proton/Wine exposes Linux files through `Z:\`, so, for example, `/home/user/Games/Metro Exodus/MetroExodus.exe` becomes `Z:\home\user\Games\Metro Exodus\MetroExodus.exe`.
+**Change the `exe` path** to your own installation. Proton/Wine exposes Linux files through `Z:\`, so, for example, `/path/to/Metro Exodus/MetroExodus.exe` becomes `Z:\path\to\Metro Exodus\MetroExodus.exe`.
 
 This workaround was supplied by the mod's developer during troubleshooting; it is not a general requirement for every Proton setup.
 
 ### Launch command
 
-This is the **tested command** from our Arch Linux installation. Change the Steam library, mod directory, Proton location and username-specific Wine configuration path to match your system.
+This command follows our tested launch method but uses **placeholder paths**. Replace all `/path/to/` and Wine-style `Z:\path\to\` paths with the correct locations for your system.
 
 ```bash
-cd "$HOME/Downloads/MetroExodusVR" && STEAM_COMPAT_DATA_PATH="/mnt/linflux/SteamLibrary/steamapps/compatdata/412020" STEAM_COMPAT_CLIENT_INSTALL_PATH="$HOME/.local/share/Steam" SteamAppId=412020 SteamGameId=412020 "$HOME/.steam/root/compatibilitytools.d/GE-Proton11-14/proton" run ./versions/0.9.3/MetroExodusVR-launcher.exe --config 'Z:\home\gb\Downloads\MetroExodusVR\config.yaml' --console
+cd "/path/to/MetroExodusVR" && STEAM_COMPAT_DATA_PATH="/path/to/SteamLibrary/steamapps/compatdata/412020" STEAM_COMPAT_CLIENT_INSTALL_PATH="/path/to/Steam" SteamAppId=412020 SteamGameId=412020 "/path/to/compatibilitytools.d/GE-Proton11-14/proton" run ./versions/0.9.3/MetroExodusVR-launcher.exe --config 'Z:\path\to\MetroExodusVR\config.yaml' --console
 ```
 
 Important details:
