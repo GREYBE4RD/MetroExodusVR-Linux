@@ -26,7 +26,7 @@ The manual process below was tested successfully with **MetroExodusVR v0.9.3**, 
 | Proton | `GE-Proton11-14` |
 | Rendering mode | **Stereo** (working) |
 
-**Known issue:** On the tested system, **Performance (AER+)** produced right-eye jitter in the 3D world during head movement, although the VR interface remained stable. Switching to **Stereo** worked correctly in the final setup. The precise cause of the AER+ issue is not known.
+**Rendering note:** **Performance (AER+)** caused right-eye lag/jitter in the 3D world during head movement on the tested system. In the final **v0.9.3 / GE-Proton11-14** setup, switching to **Stereo** eliminated both the right-eye lag/jitter and the image swimming/distortion. The cause of the AER+ problem is not known.
 
 ## Requirements
 
@@ -70,7 +70,7 @@ This workaround was supplied by the mod's developer during troubleshooting; it i
 
 ### Launch command
 
-This command follows our tested launch method and uses `$HOME` for standard user directories. It assumes Metro Exodus is installed in Steam's default library and MetroExodusVR is extracted to `$HOME/Downloads/MetroExodusVR`. Change the Steam library path if your game is installed on another drive.
+This command follows the tested launch method and uses `$HOME` for standard user directories. It assumes Metro Exodus is installed in Steam's default library and MetroExodusVR is extracted to `$HOME/Downloads/MetroExodusVR`. Change the Steam library path if your game is installed on another drive.
 
 ```bash
 cd "$HOME/Downloads/MetroExodusVR" && STEAM_COMPAT_DATA_PATH="$HOME/.steam/steam/steamapps/compatdata/412020" STEAM_COMPAT_CLIENT_INSTALL_PATH="$HOME/.steam/steam" SteamAppId=412020 SteamGameId=412020 "$HOME/.steam/steam/compatibilitytools.d/GE-Proton11-14/proton" run ./versions/0.9.3/MetroExodusVR-launcher.exe --config "Z:\\home\\$USER\\Downloads\\MetroExodusVR\\config.yaml" --console
@@ -92,13 +92,13 @@ You can find Steam library locations in **Steam → Settings → Storage**. Linu
 | Symptom | Tested finding or next check |
 | --- | --- |
 | Launcher cannot find Metro Exodus | Supply the full executable path with `config.yaml` as shown above. |
-| DirectX error or failure during startup | Earlier GE-Proton builds failed in our testing. **GE-Proton11-14** launched successfully. This does not identify the underlying DirectX cause. |
-| Right-eye 3D-world jitter in AER+ during head movement | Try **Stereo** under **Options → VR → Graphics**. Stereo worked in our final test. |
-| Heavy distortion or swimming in Stereo | Seen during earlier testing, but **not reproduced in the final v0.9.3 / GE-Proton11-14 Stereo configuration**. The precise reason is unknown. |
+| DirectX error or failure during startup | Some earlier GE-Proton builds failed during testing. **GE-Proton11-14** launched successfully. This does not identify the underlying DirectX cause. |
+| Right-eye 3D-world jitter in AER+ during head movement | Try **Stereo** under **Options → VR → Graphics**. Stereo eliminated the right-eye jitter in the tested v0.9.3 / GE-Proton11-14 setup. |
+| Heavy distortion or swimming in Stereo | Earlier tests showed image swimming/distortion. In the final **v0.9.3 / GE-Proton11-14** setup, **Stereo eliminated the distortion and right-eye lag/jitter**. The cause of the earlier distortion is not known. |
 | Game launches on the monitor but not in the headset | Confirm SteamVR is running, SteamVR is the active OpenXR runtime, and the game and mod use the intended Proton prefix. |
 | Game or config file not found | Verify Linux paths and their `Z:\` Wine equivalents. |
 
-Do not assume all right-eye issues are caused by DXVK: we tested a GE-Proton DXVK build containing a previously reported synchronization fix, and AER+ jitter remained. SteamVR frame submission, mod rendering and eye-specific history have not been isolated as the cause.
+Do not assume all right-eye issues are caused by DXVK: a GE-Proton DXVK build containing a previously reported synchronization fix was tested, but AER+ jitter remained. SteamVR frame submission, mod rendering and eye-specific history have not been isolated as the cause.
 
 ## Updates and version compatibility
 
@@ -110,7 +110,7 @@ If a new version causes a regression, record the MetroExodusVR, Proton, SteamVR 
 
 [matul/metro-exodus-vr-linux on GitLab](https://gitlab.com/matul/metro-exodus-vr-linux) offers a different installation workflow.
 
-**We did not use or test that installer** to achieve the working setup documented here. Review its instructions separately before using it.
+**That installer was not used or tested** for the working setup documented here. Review its instructions separately before using it.
 
 ## Upstream features and controls
 
